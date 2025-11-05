@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Blackiya - Add Funds</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="p-3 shadow-sm bg-white sticky-top">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h3 fw-bold mb-0 text-primary">Big Blackiya</h1>
+                <div class="d-flex align-items-center">
+                    <span class="badge bg-danger p-2 me-3">Balance: ₹0.00</span>
+                    
+                    <button class="btn btn-outline-primary d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="offcanvas offcanvas-end bg-light d-md-none" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2"><a href="index.html" class="btn btn-outline-primary w-100">New Order</a></li>
+                <li class="nav-item mb-2"><a href="previous_orders.html" class="btn btn-outline-secondary w-100">Previous Order</a></li>
+                <li class="nav-item"><a href="add_funds.html" class="btn btn-primary w-100">Add Funds</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container py-5">
+        <h2 class="mb-4 text-center text-primary">💰 Add Funds to Your Account</h2>
+
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                <div class="card p-4 shadow-lg border-0">
+                    <div class="alert alert-warning text-center fw-bold">
+                        The minimum payment is ₹20 to maximum payment is ₹5000.
+                    </div>
+
+                    <p class="text-center fw-bold mb-2">Instructions:</p>
+                    <ol class="text-start mb-3">
+                        <li>Pay money from your payment app (e.g., Google Pay, PhonePe, Paytm).</li>
+                        <li>Enter the UTR / Transaction ID and the exact amount you paid below.</li>
+                    </ol>
+
+                    <p class="text-center fw-bold mb-3">STEP 1: Scan QR Code & Pay via UPI</p>
+                    <div class="text-center my-3 p-3 border rounded bg-light">
+                        <img src="/QR-code.png" alt="QR Code for Payment" class="img-fluid" style="max-width: 250px;">
+                    </div>
+                    
+                    <hr>
+
+                    <p class="text-center fw-bold mb-3">STEP 2: Confirm Payment Details</p>
+                    
+                    <form id="addFundsForm"> 
+                        
+                        <div class="mb-3">
+                            <label for="transactionId" class="form-label fw-bold">Transaction ID / UTR</label>
+                            <input type="text" class="form-control form-control-lg" id="transactionId" placeholder="Enter UPI Transaction ID (e.g., UTR)" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="amount" class="form-label fw-bold">Amount (INR)</label>
+                            <input type="number" class="form-control form-control-lg" id="amount" min="20" max="5000" placeholder="Enter Amount Paid (₹20-5000)" required>
+                        </div>
+
+                        <div id="paymentError" class="alert alert-danger text-center fw-bold mb-4 d-none">
+                            Error: Payment verification failed. No payment has been processed in this demo.
+                        </div>
+                        
+                        <div class="form-check mb-4 text-start">
+                            <input class="form-check-input" type="checkbox" id="disclaimerCheck" required>
+                            <label class="form-check-label" for="disclaimerCheck">
+                                I understand after the funds added I will not ask fraudulent dispute or charge-back.
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100">Pay & Add Funds</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-dark text-white-50 py-3 mt-5">
+        <div class="container text-center">
+            <div class="mb-2">
+                <a href="privacy_policy.html" class="text-white-50 me-3">Privacy Policy</a>
+                <a href="https://t.me/+g7XDNOMqdloyYTNl" target="_blank" class="text-white-50">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png" alt="Telegram Logo" style="width: 16px; height: 16px; margin-right: 5px;"> Join our Telegram
+                </a>
+            </div>
+            <p class="mb-0">&copy; 2025 Big Blackiya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // JavaScript for payment error simulation
+        document.getElementById('addFundsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show payment error always, as this is a demo without backend processing
+            document.getElementById('paymentError').classList.remove('d-none');
+        });
+    </script>
+</body>
+</html>

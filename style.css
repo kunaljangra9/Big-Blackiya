@@ -1,0 +1,68 @@
+/* style.css */
+
+:root {
+    /* Define the custom sky blue color */
+    --bb-sky-blue: #00bfff; 
+    --bb-dark-blue: #00a4ce; 
+    --bs-primary: var(--bb-sky-blue);
+}
+
+/* --- Theme Overrides --- */
+
+/* Apply the custom sky blue to primary elements */
+.text-primary { color: var(--bb-sky-blue) !important; }
+.btn-primary, .bg-primary, .list-group-item-action.active {
+    background-color: var(--bb-sky-blue) !important;
+    border-color: var(--bb-sky-blue) !important;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--bb-dark-blue) !important;
+    border-color: var(--bb-dark-blue) !important;
+}
+
+/* --- Component Styling --- */
+
+/* Dashboard Navigation on Desktop */
+.list-group-item-action:hover {
+    background-color: #e9ecef;
+}
+
+/* Style form controls for a modern look */
+.form-control-lg, .form-select-lg {
+    border-width: 2px;
+    border-color: #ced4da; /* Default border color */
+    transition: border-color 0.2s;
+}
+
+.form-control-lg:focus, .form-select-lg:focus {
+    border-color: var(--bb-sky-blue);
+    box-shadow: 0 0 0 0.25rem rgba(0, 191, 255, 0.25);
+}
+
+/* Style for the Charge calculation display */
+#charge {
+    font-size: 1.5rem;
+    padding: 1rem 0.75rem;
+    border-color: var(--bb-sky-blue) !important;
+    background-color: #f8f9fa; /* Light grey background */
+    text-align: right;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #343a40; /* Darker footer */
+}
+
+footer a {
+    text-decoration: none;
+}
+footer a:hover {
+    color: white !important;
+}
+
+/* Telegram icon filter for visibility on dark background */
+footer img {
+    filter: invert(1); 
+}

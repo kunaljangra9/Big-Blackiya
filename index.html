@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Blackiya - New Order</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="p-3 shadow-sm bg-white sticky-top">
+        <div class="container-fluid">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1 class="h3 fw-bold mb-0 text-primary">Big Blackiya</h1>
+                <div class="d-flex align-items-center">
+                    <span class="badge bg-danger p-2 me-3" id="mockBalance">Balance: ₹0.00</span>
+                    <button class="btn btn-outline-primary d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="offcanvas offcanvas-end bg-light d-md-none" tabindex="-1" id="mobileMenu">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item mb-2"><a href="index.html" class="btn btn-primary w-100">New Order</a></li>
+                <li class="nav-item mb-2"><a href="previous_orders.html" class="btn btn-outline-secondary w-100">Previous Order</a></li>
+                <li class="nav-item"><a href="add_funds.html" class="btn btn-outline-success w-100">Add Funds</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <main class="container py-4">
+        <div class="row">
+            <div class="col-md-3 d-none d-md-block">
+                <div class="list-group shadow-sm">
+                    <a href="index.html" class="list-group-item list-group-item-action active">New Order</a>
+                    <a href="previous_orders.html" class="list-group-item list-group-item-action">Previous Order</a>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <h2 class="mb-4 text-primary">Place a New Order</h2>
+
+                <div class="mb-4">
+                    <a href="add_funds.html" class="btn btn-primary btn-lg w-100 shadow">ADD FUNDS</a>
+                </div>
+
+                <div class="card p-4 shadow-sm">
+                    <form id="orderForm">
+                        
+                        <div class="mb-4">
+                            <label for="category" class="form-label fw-bold">Category</label>
+                            <select id="category" class="form-select form-control-lg border-primary" required>
+                                <option value="select" disabled selected>Select a Service</option>
+                                <option value="ig_followers" data-rate="6.023"><i class="fab fa-instagram"></i> Instagram Followers | Real With Posts</option>
+                                <option value="ig_likes" data-rate="6.023"><i class="fab fa-instagram"></i> Instagram Likes</option>
+                                <option value="ig_story_views" data-rate="0.989"><i class="fab fa-instagram"></i> Instagram Story Views</option>
+                                <option value="yt_views" data-rate="0.546"><i class="fab fa-youtube"></i> YouTube Views</option>
+                                <option value="yt_likes" data-rate="5.095"><i class="fab fa-youtube"></i> YouTube Likes</option>
+                                <option value="yt_watchtime" data-rate="206.08"><i class="fab fa-youtube"></i> YouTube Watch Time</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="link" class="form-label fw-bold">Link</label>
+                            <input type="url" class="form-control form-control-lg" id="link" placeholder="e.g., https://www.instagram.com/p/..." required>
+                            <div id="linkError" class="text-danger small mt-1 d-none">Error: Please enter a valid URL ending in .com.</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="quantity" class="form-label fw-bold">Quantity</label>
+                            <input type="number" class="form-control form-control-lg" id="quantity" min="10" max="1000000" placeholder="Min: 10 - Max: 1000000" required>
+                            <small class="form-text text-muted">Enter the number of units (Followers/Views).</small>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="charge" class="form-label fw-bold">Charge (INR)</label>
+                            <input type="text" class="form-control form-control-lg" id="charge" value="0.00" readonly>
+                        </div>
+
+                        <div id="balanceError" class="alert alert-danger text-center fw-bold mb-4 d-none" role="alert">
+                            ERROR: Insufficient funds. Please add money to proceed with your order.
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100" id="submitOrderBtn">Submit Order</button>
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-dark text-white-50 py-3 mt-5">
+        <div class="container text-center">
+            <div class="mb-2">
+                <a href="privacy_policy.html" class="text-white-50 me-3">Privacy Policy</a>
+                <a href="https://t.me/+g7XDNOMqdloyYTNl" target="_blank" class="text-white-50">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1024px-Telegram_logo.svg.png" alt="Telegram Logo" style="width: 16px; height: 16px; margin-right: 5px;"> Join our Telegram
+                </a>
+            </div>
+            <p class="mb-0">&copy; 2025 Big Blackiya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
